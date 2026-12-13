@@ -1,3 +1,5 @@
+// (c) 2026 Sarah Smith - MIT Licence
+
 /**
  * Object designed especially for use with Tiled maps, to create navigation mesh.
  * This will not be added to the scene during `createFromObjects` because it does not

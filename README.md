@@ -1,10 +1,4 @@
-# Phaser 4 - Nav-Mesh Tests
-
-Uses:
-
-* https://github.com/mikewesthad/javascript-astar
-* https://github.com/mikewesthad/navmesh/tree/master
-
+# Phaser 4 - Game Template with NavMesh
 
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -13,6 +7,15 @@ Forked from the excellent project by [Scott Westover / Dev Share Academy.](https
 A barebones, command line-oriented template for [Phaser 4](https://github.com/photonstorm/phaser) using JavaScript & Node.
 
 **Phaser Version:** `4.1.0`
+
+## Navigation
+
+This template includes `NavMesh` which can be used to find paths around a map, and then have
+player characters or NPCs follow that path.  Some demo code is included on how to use it, and
+an example Tiled map is included with nav data.  You can add nav mesh with code as well so
+Tiled is not required.
+
+![Nav mesh demo](./nav-demo.gif)
 
 ## Requirements
 
@@ -51,6 +54,14 @@ node -v # Should print "v24.21.0".
 ```
 
 ## Running Locally
+
+* Use the supplied toy web server in `src/server.js`:
+
+```bash
+npm start
+```
+
+* _OR_ use `live-server` from npx:
 
 ```bash
 # This should install a local version of the node package live-server in npm's storage (not in the game)
@@ -118,3 +129,15 @@ A convenience script is provided in the `scripts` folder to automate this proces
 ```
 
 The script will automatically download the required files to their correct locations and update this README.
+
+# Credits
+
+All my code is by hand, I don't use AI. The projects credited below are the original source of the MIT Licensed
+navmesh algorithms, but I've ported them to plain modular ES6 JS, and set them up to be used with Scott 
+Westover's import scheme.
+
+Original source and licenses for code by Michael Hadley & Brian Grinstead:
+
+* https://github.com/mikewesthad/javascript-astar
+* https://github.com/mikewesthad/navmesh/tree/master
+
