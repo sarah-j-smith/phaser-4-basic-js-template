@@ -1,3 +1,7 @@
+/**
+ * @memberOf NavMesh
+ * @export
+ */
 export class GridNode {
   constructor(x, y, weight) {
     this.x = x;

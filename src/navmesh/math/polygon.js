@@ -1,11 +1,21 @@
 import Line from './line.js';
+
 /**
- * Stripped down version of Phaser's Polygon with just the functionality needed for navmeshes.
+ *  @namespace NavMesh
+ */
+
+/**
+ * A defined set of line segments that make up a possibly closed shape.
  *
  * @export
- * @class Polygon
+ * @memberOf NavMesh
  */
 export default class Polygon {
+  /**
+   * Create a polygon.
+   * @param {PointLike[]} points - The points on the edges of the polygon.
+   * @param {boolean} closed - Should the first and last point be joined?
+   */
   constructor(points, closed = true) {
     this.isClosed = closed;
     this.points = points;
@@ -21,6 +31,20 @@ export default class Polygon {
       this.edges.push(new Line(first.x, first.y, last.x, last.y));
     }
   }
+
+  debug = false;
+
+  toString() {
+    const p = this.points;
+    return this.points.map((p) => `[${p.x}, ${p.y}]`).join('--');
+  }
+
+  /**
+   * Is the given point inside the polygon?
+   * @param x the x co-ordinate of the point
+   * @param y the y co-ordinate of the point
+   * @returns {boolean} true if the point is inside, false otherwise
+   */
   contains(x, y) {
     let inside = false;
     for (let i = -1, j = this.points.length - 1; ++i < this.points.length; j = i) {
@@ -31,6 +55,9 @@ export default class Polygon {
       if (((iy <= y && y < jy) || (jy <= y && y < iy)) && x < ((jx - ix) * (y - iy)) / (jy - iy) + ix) {
         inside = !inside;
       }
+    }
+    if (this.debug) {
+      console.log(`Pt x: ${x}, y: ${y}) is ${inside ? "inside" : "outside"} -`, this.toString());
     }
     return inside;
   }
